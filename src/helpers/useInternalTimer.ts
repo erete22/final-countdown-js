@@ -7,7 +7,7 @@ export const useInternalTimer = (
   options: TimerOptions
 ): InternalCounter => {
   const { days, hours, minutes, seconds } = parseTime(startTime);
-  const { startPaused, separator, onFinish } = options;
+  const { startPaused, separator, onFinish, onPause } = options;
   const [time, setTime] = useState({ days, hours, minutes, seconds });
   const [paused, setPaused] = useState(startPaused ?? false);
   const divider = separator ?? ":";
@@ -92,14 +92,21 @@ export const useInternalTimer = (
         time.seconds),
     remainingSeconds:
       time.days * 86400 + time.hours * 3600 + time.minutes * 60 + time.seconds,
-    pause: () => setPaused(true),
+    pause: () => {
+      setPaused(true);
+      onPause && onPause();
+    },
     play: () => setPaused(false),
     reset: () => {
       setIsOver(false);
       setTime({ days, hours, minutes, seconds });
     },
     togglePause: () => {
-      setPaused(!paused);
+      const nextPaused = !paused;
+      setPaused(nextPaused);
+      if (nextPaused) {
+        onPause && onPause();
+      }
     },
   };
 };

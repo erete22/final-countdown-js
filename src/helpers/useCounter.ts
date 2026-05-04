@@ -12,7 +12,7 @@ export const useCounter = (
     throw new Error("The min parameter has to be less than the max parameter.");
   }
 
-  const { startPaused, onFinish } = options;
+  const { startPaused, onFinish, onPause } = options;
   const [count, setCount] = useState(isCountingUp ? min : max);
   const [paused, setPaused] = useState(startPaused ?? false);
   const [isOver, setIsOver] = useState(false);
@@ -48,14 +48,21 @@ export const useCounter = (
     },
     isPaused: paused,
     isOver,
-    pause: () => setPaused(true),
+    pause: () => {
+      setPaused(true);
+      onPause && onPause();
+    },
     play: () => setPaused(false),
     reset: () => {
       setIsOver(false);
       setCount(isCountingUp ? min : max);
     },
     togglePause: () => {
-      setPaused(!paused);
+      const nextPaused = !paused;
+      setPaused(nextPaused);
+      if (nextPaused) {
+        onPause && onPause();
+      }
     },
   };
 };

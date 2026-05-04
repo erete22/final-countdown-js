@@ -40,6 +40,7 @@ It takes three arguments:
 - `options`(optional object): the options for the counter.
   - `startPaused` (optional boolean): determines whether the counter should start in a paused state. Defaults to false.
   - `onFinish` (optional function): a function that will be called when the counter reaches the final value.
+  - `onPause` (optional function): a function that will be called when the counter is paused.
 
 It returns an object with the following props:
 
@@ -93,6 +94,7 @@ It takes three arguments:
 - `options`(optional object): the options for the counter.
   - `startPaused` (optional boolean): determines whether the counter should start in a paused state. Defaults to false.
   - `onFinish` (optional function): a function that will be called when the counter reaches the final value.
+  - `onPause` (optional function): a function that will be called when the counter is paused.
 
 It returns an object with the following props:
 
@@ -145,6 +147,7 @@ It takes one argument:
   - `endTime` (options string): specifies the time at which the stopwatch will stop. It must be in `dd:hh:mm:ss` format. If not specified, the stopwatch will not end.
   - `startPaused` (optional boolean): determines whether the stopwatch should start in a paused state. Defaults to false.
   - `onFinish` (optional function): a function that will be called when the stopwatch reaches the final value.
+  - `onPause` (optional function): a function that will be called when the stopwatch is paused.
   - `separator` (optional string): specifies the separator to be used between days, hours, minutes, and seconds when the time is represented as a string. By default, colon (:) is used as a separator.
 
 It returns an object with the following props:
